@@ -1,0 +1,695 @@
+========================================================================
+GrExtras Blocks Coding Guide
+========================================================================
+
+GrExtras provides its own block interface for writing GNU Radio blocks.
+The block interface has one consistent interface for authoring a block
+that provides access to work function, stream tags, and message passing.
+All interfaces exposed by the API are equally available in python and C++.
+
+See gnuradio/extras/block.h for reference
+
+.. contents:: Table of Contents
+
+------------------------------------------------------------------------
+Terminology
+------------------------------------------------------------------------
+
+* **Block:** A functional processing unit with inputs and outputs
+* **Port:** single input or output of a block
+* **Source:** A producer of data
+* **Sink:** A consumer of data
+* **Connection:** A flow of data from output port to input port
+* **Flow graph:** A collection of blocks and connections
+* **Item:** A unit of data. Ex: baseband sample, fft vector, matrix...
+* **Stream:** A continuous flow of consecutive items
+* **IO signature:** A description of a blocks input and output ports
+
+----------
+
+------------------------------------------------------------------------
+The work function
+------------------------------------------------------------------------
+
+To implement processing, the user must write a "work" routine that reads inputs, processes, and writes outputs.
+
+An example work function implementing an adder in c++
+::
+
+    int work(
+        const InputItems &input_items,
+        const OutputItems &output_items
+    ){
+        const size_t noutput_items = output_items[0].size();
+
+        //cast buffers
+        const float* in0 = input_items[0].cast<const float *>();
+        const float* in1 = input_items[1].cast<const float *>();
+        float* out = output_items[0].cast<float *>();
+
+        //process data
+        for (size_t i = 0; i < noutput_items; i++){
+            out[i] = in0[i] + in1[i];
+        }
+
+        //return produced
+        return noutput_items;
+    }
+
+Parameter definitions:
+
+* **input_items:** vector of input buffers, where each element corresponds to an input port
+* **output_items:** vector of output buffers, where each element corresponds to an output port
+
+Some observations:
+
+* Each buffer must be cast from a void* pointer into a usable data type.
+* The number of items in each buffer can be determined by input_items[i].size()
+
+  * More information on this in later sections
+
+* The number of items produced is returned, this can be less than output_items[i].size()
+
+An example work function implementing an adder in python
+::
+
+    def work(self, input_items, output_items):
+        #buffer references
+        in0 = input_items[0]
+        in1 = input_items[1]
+        out = output_items[0]
+
+        #process data
+        out[:] = in0 + in1
+
+        #return produced
+        return len(out)
+
+Parameter definitions:
+
+* **input_items:** vector of numpy arrays, where each element corresponds to an input port
+* **output_items:** vector of numpy arrays, where each element corresponds to an output port
+
+Some observations:
+
+* Casting is not necessary thanks to python's duck typing system
+* The additon of numpy arrays implies an element by element addition
+* The [:] operator is needed to perform an assignment into out
+* The length of each array of items can be retrieved with len(...)
+
+----------
+
+------------------------------------------------------------------------
+IO signatures
+------------------------------------------------------------------------
+
+When creating a block, the user must communicate the following to the block:
+
+* The number of input ports
+* The number of output ports
+* The item size of each port
+
+An IO signature describes the number of ports a block may have and the size of each item in bytes. Each block has 2 IO signatures: an input signature, and an output signature.
+
+Some example signatures in c++
+::
+
+    -- A block with 2 inputs and 1 output --
+
+    gnuradio::extras::block("my adder",
+        gr_make_io_signature(2, 2, sizeof(float)),
+        gr_make_io_signature(1, 1, sizeof(float)))
+
+    -- A block with no inputs and 1 output --
+
+    gnuradio::extras::block("my source",
+        gr_make_io_signature(0, 0, 0),
+        gr_make_io_signature(1, 1, sizeof(float)))
+
+    -- A block with 2 inputs (float and double) and 1 output --
+
+    std::vector<int> input_sizes;
+    input_sizes.push_back(sizeof(float));
+    input_sizes.push_back(sizeof(double));
+
+    gnuradio::extras::block("my block",
+        gr_make_io_signaturev(2, 2, input_sizes),
+        gr_make_io_signature(1, 1, sizeof(float)))
+
+Some observations:
+
+* Use gr_make_io_signature for blocks where all ports are homogenous in size
+* Use gr_make_io_signaturev for blocks that have heterogeneous port sizes
+* The first two parameters are min and max number of ports, this allows blocks to have a selectable number of ports at runtime
+
+  * Note: selectable number of ports not set supported by GrExtras block API
+
+Some example signatures in python
+::
+
+    -- A block with 2 inputs and 1 output --
+
+    gr.block.__init__(self, name="my adder",
+        in_sig=[numpy.float32, numpy.float32],
+        out_sig=[numpy.float32])
+
+    -- A block with no inputs and 1 output --
+
+    gr.block.__init__(self, name="my source",
+        in_sig=None,
+        out_sig=[numpy.float32])
+
+    -- A block with 2 inputs (float and double) and 1 output --
+
+    gr.block.__init__(self, name="my block",
+        in_sig=[numpy.float32, numpy.float64],
+        out_sig=[numpy.float32])
+
+
+Some observations:
+
+* An IO signature is a list of numpy dtypes
+
+  * dtypes describe both the size and type of the item
+
+* None may be used when the signature as zero ports
+* The number of ports is fixed at construction time
+
+----------
+
+------------------------------------------------------------------------
+Work operation modes
+------------------------------------------------------------------------
+
+It is important to define the relationship between the size
+of the input buffers and output buffers in a work function.
+By default, the number of items in the input buffers matches the number of items in the output buffers.
+When the work function returns N items, the scheduler assumes that N items will be consumed
+on all input buffers and N items will be produced (read from) all output buffers.
+
+There are two main ways to modify this behavior:
+
+* Specify a relative rate between input and output buffers.
+  This provides a fixes integer relationship between the number of items
+  consumed by the input and produced by the output.
+
+* Turn off automatic mode. The work function must manually call
+  consume and possible produce on the input and output buffers.
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Synchronous block
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The sync block allows users to write blocks that consume and produce an equal number of items per port.
+A sync block may have any number of inputs or outputs. When a sync block has zero inputs, its called a source.
+When a sync block has zero outputs, its called a sink.
+
+An example sync block in c++
+::
+
+    #include <gnuradio/extras/block.h>
+
+    class my_sync_block : public gnuradio::extras::block{
+    public:
+        my_sync_block(...):
+            gnuradio::extras::block("my block", gr_make_io_signature(1, 1, sizeof(int32_t)), gr_make_io_signature(1, 1, sizeof(int32_t)))
+        {
+            //constructor stuff
+        }
+
+        int work(
+            const InputItems &input_items,
+            const OutputItems &output_items
+        ){
+            //work stuff...
+            return output_items[0].size();
+        }
+    };
+
+
+Some observations:
+
+* output_items[0].size() is the length in items of all input and output buffers
+* an input siganture of gr_make_io_signature(0, 0, 0) makes this a source block
+* an output siganture of gr_make_io_signature(0, 0, 0) makes this a sink block
+
+  * In this case, use input_items[0].size() since output_items is empty!
+
+An example sync block in python
+::
+
+    from gnuradio import gr
+    import gnuradio.extras
+
+    class my_sync_block(gr.block):
+
+        def __init__(self, args):
+            gr.block.__init__(self, name="my block", in_sig=[numpy.int32], out_sig=[numpy.int32])
+
+        def work(self, input_items, output_items):
+            #work stuff...
+            return len(output_items[0])
+
+Some observations:
+
+* The length of all input vector and all output vectors is identical
+* in_sig=None would turn this into a source block
+* out_sig=None would turn this into a sink block
+
+  * in this case, use len(input_items [0]) since output_items is empty!
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Fixed ratio block
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A decimation or interpolation block is another type of fixed rate block
+where the number of input items is a fixed multiple of the number of output items.
+
+An example decimation block in c++
+::
+
+    #include <gnuradio/extras/block.h>
+
+    class my_decim_block : public gnuradio::extras::block{
+    public:
+        my_decim_block(...):
+            gnuradio::extras::block("my decim block", in_sig, out_sig)
+        {
+            this->set_relative_rate(1.0/decimation);
+            //constructor stuff
+        }
+
+        //work function here...
+    };
+
+Some observations:
+
+* The set_relative_rate call configures the input/output relationship
+* To set an interpolation, use this->set_relative_rate(interpolation)
+* The user should assume that the number of input items = noutput_items*decimation
+
+An example decimation block in python
+::
+
+    from gnuradio import gr
+    import gnuradio.extras
+
+    class my_decim_block(gr.block):
+
+        def __init__(self, args):
+            gr.block.__init__(self, name="my block", in_sig=[...], out_sig=[...])
+            self.set_relative_rate(1.0/decimation)
+
+        #work function here...
+
+Some observations:
+
+* The set_relative_rate call configures the input/output relationship
+* To set an interpolation, use self.set_relative_rate(interpolation)
+* The following will be true len(input_items[i]) = len(output_items[j])*decimation
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Arbitrary ratio block
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The arbitrary ratio block provides no relation between the number of input items and the number of output items.
+
+The adder revisited as a basic block in c++
+::
+
+    #include <gnuradio/extras/block.h>
+
+    class my_basic_block : public gnuradio::extras::block{
+    public:
+        my_basic_adder_block(...):
+            gnuradio::extras::block("another adder block", in_sig, out_sig)
+        {
+            this->set_auto(false);
+            //constructor stuff
+        }
+
+        void forecast(
+            int noutput_items,
+            gr_vector_int &ninput_items_required
+        ){
+            //setup size of input_items[i] for work call
+            for (size_t i = 0; i < ninput_items_required.size(); i++)
+                ninput_items_required[i] = noutput_items;
+        }
+
+        int work(
+            const InputItems &input_items,
+            const OutputItems &output_items
+        ){
+            //cast buffers
+            const float* in0 = input_items[0].cast<const float *>();
+            const float* in1 = input_items[1].cast<const float *>();
+            float* out = output_items[0].cast<float *>();
+
+            //process data
+            for (size_t i = 0; i < output_items[0].size(); i++){
+                out[i] = in0[i] + in1[i];
+            }
+
+            //consume the inputs
+            this->consume(0, input_items[0].size()); //consume port 0 input
+            this->consume(1, input_items[1].size()); //consume port 1 input
+            //this->consume_each(input_items[0].size()); //or shortcut to consume on all inputs
+
+            //return produced
+            return output_items[0].size();
+        }
+    };
+
+Some observations:
+
+* set_auto(false) disables the automatic fixed ratio produce/consume
+* The forecast method is called before every work function.
+
+  * forecast allows the user to control requirements for input_items before work is called
+
+* The consume() method is called for each input
+
+  * The consume_each() routine is a shortcut when num items is the same
+
+* This block returns the number of items produced
+
+  * For non uniform production, the work function may return 0,
+    and the produce(index, num_items) function can be called on each output.
+
+The adder revisited as a basic block in python
+::
+
+    from gnuradio import gr
+    import gnuradio.extras
+
+    class my_basic_adder_block(gr.block):
+        def __init__(self, args):
+            gr.block.__init__(self, name="another_adder_block", in_sig=[...], out_sig=[...])
+            self.set_auto(False)
+
+        def forecast(self, noutput_items, ninput_items_required):
+            #setup size of input_items[i] for work call
+            for i in range(len(ninput_items_required)):
+                ninput_items_required[i] = noutput_items
+
+        def work(self, input_items, output_items):
+            #buffer references
+            in0 = input_items[0]
+            in1 = input_items[1]
+            out = output_items[0]
+
+            #process data
+            out[:] = in0 + in1
+
+            //consume the inputs
+            self.consume(0, len(in0)) //consume port 0 input
+            self.consume(1, len(in1)) //consume port 1 input
+            #self.consume_each(len(out)) //or shortcut to consume on all inputs
+
+            #return produced
+            return len(out)
+
+----------
+
+------------------------------------------------------------------------
+Stream Tags
+------------------------------------------------------------------------
+
+A tag decorates a stream with metadata.
+A tag is associated with a particular item in a stream.
+An item may have more than one tag associated with it.
+The association of an item and tag is made through an absolute count.
+Every item in a stream has an absolute count.
+Tags use this count to identify which item in a stream to which they are associated.
+
+A tag has the following members:
+
+* **offset:** the unique item count
+* **key:** a PMT key unique to the type of contents
+* **value:** a PMT holding the contents of this tag
+* **srcid:** a PMT id unique to the producer of the tag (optional)
+
+A PMT is a special data type in gnuradio to serialize arbitrary data.
+To learn more about PMTs see gruel/pmt.h
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Reading stream tags
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Tags can be read from the work function using get_tags_in_range.
+Each input port/stream can have associated tags.
+
+Example reading tags in c++
+::
+
+    int work(
+        const InputItems &input_items,
+        const OutputItems &output_items
+    ){
+        std::vector<gr_tag_t> tags;
+        const uint64_t nread = this->nitems_read(0); //number of items read on port 0
+
+        //read all tags associated with port 0 for items in this work function
+        this->get_tags_in_range(tags, 0, nread, nread+input_items[0].size());
+
+        //work stuff here...
+    }
+
+Example reading tags in python
+::
+
+    def work(self, input_items, output_items):
+        nread = self.nitems_read(0) #number of items read on port 0
+        ninput_items = len(input_items[0])
+
+        #read all tags associated with port 0 for items in this work function
+        tags = self.get_tags_in_range(0, nread, nread+ninput_items)
+
+        #work stuff here...
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Writing stream tags
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Tags can be written from the work function using add_item_tag.
+Each output port/stream can have associated tags.
+
+Example writing tags in c++
+::
+
+    int work(
+        const InputItems &input_items,
+        const OutputItems &output_items
+    ){
+        const size_t item_index = ? //which output item gets the tag?
+        const uint64_t offset = this->nitems_written(0) + item_index;
+        pmt::pmt_t key = pmt::pmt_string_to_symbol("example_key");
+        pmt::pmt_t value = pmt::pmt_string_to_symbol("example_value");
+
+        //write at tag to output port 0 with given absolute item offset
+        this->add_item_tag(0, offset, key, value);
+
+        //work stuff here...
+    }
+
+Example writing tags in python
+::
+
+    def work(self, input_items, output_items):
+        item_index = ? #which output item gets the tag?
+        offset = self.nitems_written(0) + item_index
+        key = pmt.pmt_string_to_symbol("example_key")
+        value = pmt.pmt_string_to_symbol("example_value")
+
+        #write at tag to output port 0 with given absolute item offset
+        self.add_item_tag(0, offset, key, value)
+
+        #work stuff here...
+
+----------
+
+------------------------------------------------------------------------
+Messages
+------------------------------------------------------------------------
+
+Messages are a lot like tags.
+They have a key, value, and optional srcid.
+The only difference is that messages are not associated with a stream or item.
+You can think of messages as standalone tags.
+Blocks can accept incoming messages and post messages to downstream blocks.
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Creating message ports
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The block constructor takes a message signature paramater for the constructor.
+The constructor specifies two things:
+
+* If the block has a message sink/input (default none).
+
+  * A block can only have one message input.
+
+* The number of message sources/outputs (default 0).
+
+From the perspective of the scheduler,
+message ports are simply normal stream ports.
+When a block has a message sink,
+the port index is number of regular input ports + 0.
+When the block has message sources,
+the port indexes are the number of regular output ports + group index.
+
+Example messages port construction in c++
+::
+
+    class my_block : public gnuradio::extras::block{
+    public:
+        my_block(...):
+            gnuradio::extras::block(
+                "my block", in_sig, out_sig,
+                //message IO: has sink port, and 2 source ports
+                msg_signature(true, 2)
+            )
+        ){
+            //constructor stuff
+        }
+    };
+
+Example messages port construction in python
+::
+
+    class my_block(gr.block):
+
+        def __init__(self, ...):
+            gr.block.__init__(
+                self, name="my block", in_sig=[...], out_sig=[...],
+                #message IO: has sink port, and 2 source ports
+                has_msg_input=True, num_msg_outputs=2
+            )
+            #constructor stuff
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Connecting message ports
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For message passing to work,
+the user must connect upstream message providers with downstream message subscribers.
+This is done through the standard connect() call.
+
+Connecting message ports in c++
+::
+
+    msg_src_block::sptr my_msg_src_block = msg_src_block::make();
+    msg_sink_block::sptr my_msg_sink_block = msg_sink_block::make();
+
+    gr_top_block_sptr tb = gr_make_top_block("some message flow graph");
+    tb->connect(my_msg_src_block, src_index, my_msg_sink_block, sink_index);
+
+    tb->start(); //the flow graph is now running...
+
+Some observations:
+
+* The sink index starts after the indexing of regular streaming inputs
+* The source index starts after the indexing of regular streaming outputs
+
+Connecting message ports in python
+::
+
+    my_msg_src_block = msg_src_block()
+    my_msg_sink_block = msg_sink_block()
+
+    tb = gr.top_block("some message flow graph")
+    tb.connect((my_msg_src_block, src_index), (my_msg_sink_block, sink_index))
+
+    tb.start() #the flow graph is now running...
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Reading messages
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Messages can be read from the work function with pop_msg_queue().
+
+Example reading messages in c++
+::
+
+    int work(
+        const InputItems &input_items,
+        const OutputItems &output_items
+    ){
+        const gr_tag_t msg = this->pop_msg_queue();
+
+        //work stuff here...
+        //perhaps the message determines what we produce...
+    }
+
+Some observations:
+
+* Every block has exactly 1 message queue
+
+  * Messages from all upstream producers will go into this queue
+
+* The pop_msg_queue() call will block forever until a message is produced
+
+  * The user may call check_msg_queue() to check if a message is available
+
+  * The pop_msg_queue() call will interrupt if the flow graph is stopped
+
+Example reading messages in python
+::
+
+    def work(self, input_items, output_items):
+        try: msg = self.pop_msg_queue()
+        except: return -1
+
+        #work stuff here...
+        #perhaps the message determines what we produce...
+
+Some observations:
+
+* Same basic principals as the c++ example
+* The try/except around pop is to safely handle a thread interruption
+
+  * See section of starting/stopping flow graphs for more
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Writing messages
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Messages can be written from the work function with post_msg().
+
+Example writing messages in c++
+::
+
+    int work(
+        const InputItems &input_items,
+        const OutputItems &output_items
+    ){
+        //perhaps the input determines what messages we produce...
+
+        pmt::pmt_t key = pmt::pmt_string_to_symbol("example_key");
+        pmt::pmt_t value = pmt::pmt_string_to_symbol("example_value");
+        this->post_msg(0, key, value);
+
+        //work stuff here...
+    }
+
+Some observations:
+
+* The destination of the message is determined by the group index
+
+  * The group index is actually a port index after the normal stream ports
+
+  * More on groups in the following section
+
+* The post_msg() call returns immediately (non-blocking)
+
+Example writing messages in python
+::
+
+    def work(self, input_items, output_items):
+        #perhaps the input determines what messages we produce...
+
+        key = pmt.pmt_string_to_symbol("example_key")
+        value = pmt.pmt_string_to_symbol("example_value")
+        self.post_msg(0, key, value)
+
+        #work stuff here...
