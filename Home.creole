@@ -1,1 +1,1 @@
-See the [[BlocksCodingGuide]] page
+See the [[Blocks-Coding-Guide]] page
