@@ -116,13 +116,13 @@ Some example signatures in c++
 
     -- A block with 2 inputs and 1 output --
 
-    gnuradio::extras::block("my adder",
+    gnuradio::block("my adder",
         gr_make_io_signature(2, 2, sizeof(float)),
         gr_make_io_signature(1, 1, sizeof(float)))
 
     -- A block with no inputs and 1 output --
 
-    gnuradio::extras::block("my source",
+    gnuradio::block("my source",
         gr_make_io_signature(0, 0, 0),
         gr_make_io_signature(1, 1, sizeof(float)))
 
@@ -132,7 +132,7 @@ Some example signatures in c++
     input_sizes.push_back(sizeof(float));
     input_sizes.push_back(sizeof(double));
 
-    gnuradio::extras::block("my block",
+    gnuradio::block("my block",
         gr_make_io_signaturev(2, 2, input_sizes),
         gr_make_io_signature(1, 1, sizeof(float)))
 
@@ -207,12 +207,12 @@ When a sync block has zero outputs, its called a sink.
 An example sync block in c++
 ::
 
-    #include <gnuradio/extras/block.h>
+    #include <gnuradio/block.h>
 
-    class my_sync_block : public gnuradio::extras::block{
+    class my_sync_block : public gnuradio::block{
     public:
         my_sync_block(...):
-            gnuradio::extras::block("my block", gr_make_io_signature(1, 1, sizeof(int32_t)), gr_make_io_signature(1, 1, sizeof(int32_t)))
+            gnuradio::block("my block", gr_make_io_signature(1, 1, sizeof(int32_t)), gr_make_io_signature(1, 1, sizeof(int32_t)))
         {
             //constructor stuff
         }
@@ -268,12 +268,12 @@ where the number of input items is a fixed multiple of the number of output item
 An example decimation block in c++
 ::
 
-    #include <gnuradio/extras/block.h>
+    #include <gnuradio/block.h>
 
-    class my_decim_block : public gnuradio::extras::block{
+    class my_decim_block : public gnuradio::block{
     public:
         my_decim_block(...):
-            gnuradio::extras::block("my decim block", in_sig, out_sig)
+            gnuradio::block("my decim block", in_sig, out_sig)
         {
             this->set_relative_rate(1.0/decimation);
             //constructor stuff
@@ -317,12 +317,12 @@ The arbitrary ratio block provides no relation between the number of input items
 The adder revisited as a basic block in c++
 ::
 
-    #include <gnuradio/extras/block.h>
+    #include <gnuradio/block.h>
 
-    class my_basic_block : public gnuradio::extras::block{
+    class my_basic_block : public gnuradio::block{
     public:
         my_basic_adder_block(...):
-            gnuradio::extras::block("another adder block", in_sig, out_sig)
+            gnuradio::block("another adder block", in_sig, out_sig)
         {
             this->set_auto(false);
             //constructor stuff
@@ -541,10 +541,10 @@ the port indexes are the number of regular output ports + group index.
 Example messages port construction in c++
 ::
 
-    class my_block : public gnuradio::extras::block{
+    class my_block : public gnuradio::block{
     public:
         my_block(...):
-            gnuradio::extras::block(
+            gnuradio::block(
                 "my block", in_sig, out_sig,
                 //message IO: has sink port, and 2 source ports
                 msg_signature(true, 2)
