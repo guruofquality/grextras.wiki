@@ -324,7 +324,7 @@ The adder revisited as a basic block in c++
         my_basic_adder_block(...):
             gnuradio::block("another adder block", in_sig, out_sig)
         {
-            this->set_auto(false);
+            this->set_auto_consume(false);
             //constructor stuff
         }
 
@@ -363,7 +363,7 @@ The adder revisited as a basic block in c++
 
 Some observations:
 
-* set_auto(false) disables the automatic fixed ratio produce/consume
+* set_auto_consume(false) disables the automatic fixed ratio produce/consume
 * The forecast method is called before every work function.
 
   * forecast allows the user to control requirements for input_items before work is called
@@ -386,7 +386,7 @@ The adder revisited as a basic block in python
     class my_basic_adder_block(gr.block):
         def __init__(self, args):
             gr.block.__init__(self, name="another_adder_block", in_sig=[...], out_sig=[...])
-            self.set_auto(False)
+            self.set_auto_consume(False)
 
         def forecast(self, noutput_items, ninput_items_required):
             #setup size of input_items[i] for work call
