@@ -104,6 +104,11 @@ The advantage to this implementation: to do message passing, no scheduler or gnu
 
 The downside to this implementation: GNU Radio streams do not implement a one-to-many model. If you need multiple message sources to one message sink, simply use an interleave block with a size of 1.
 
+=== A demonstrative screen-cap
+
+Using messages, the packet boundary is preserved between the TCP packet and the packet de/framer:
+{{http://i.imgur.com/PNtdq.png|msg passing}}
+
 === API reference and examples
 
 * See [[block.h|https://github.com/guruofquality/grextras/blob/master/include/gnuradio/block.h]] for API details.
