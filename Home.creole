@@ -102,7 +102,8 @@ Therefore, the message passing implementation is merely abstracts away the strea
 
 The advantage to this implementation: to do message passing, no scheduler or gnuradio companion modifications are necessary to use message passing. Simply connect message passing ports like normal streaming ports and the GrExtras implementation will do the rest.
 
-The downside to this implementation: GNU Radio streams do not implement a one-to-many model. If you need multiple message sources to one message sink, simply use an interleave block with a size of 1.
+The downside to this implementation: GNU Radio streams do not implement a many-to-one model.
+If you need multiple message sources to one message sink, simply use an interleave block with a size of 1.
 
 === A demonstrative screen-cap
 
