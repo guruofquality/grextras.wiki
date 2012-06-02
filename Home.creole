@@ -1,1 +1,34 @@
-**See the [[Blocks-Coding-Guide]] page**
+The GrExtras project provides a set of extensions and features to the GNU Radio Project.
+GrExtras can be compiled against and used with any recent gnuradio installation.
+See the [[README|https://github.com/guruofquality/grextras/blob/master/README.txt]]
+for build and installation instructions.
+
+== Feature - Python Blocks
+
+The typical GNU Radio coding model is
+# write signal processing in C++
+# connect the flow graph in python
+
+This is smart. Python is not fast, but efficient to code. C++ is faster, but more effort is required. But why not code the signal processing blocks themselves in python?
+
+=== The pros
+* Quickly develop and debug your algorithm, before implementing it in C++.
+* If the processing can be handled in python, why not leave it in python?
+* Do work with external libraries with python bindings, like Numpy.
+
+So, writing signal processing in python is a time saver at the very least,
+and doing so isn't necessarily going to be a performance issue.
+
+=== Full API access
+Using this feature, users can get access to all available API functionality in a typical C++ block.
+Users can:
+
+* Write a signal processing work() function that will be called by the GNU Radio scheduler
+* Access to standard block methods like history, item counts, produce, consume...
+* Access to stream tags - ie sample decoration and metadata
+* Access to message passing (see below for description)
+
+=== Guide and examples
+* See the [[Blocks-Coding-Guide]] to learn how to write blocks in python.
+* See the following [[file|https://github.com/guruofquality/grextras/blob/master/python/block_gateway.py]] for example python blocks.
+
