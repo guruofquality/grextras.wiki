@@ -34,7 +34,7 @@ Users can:
 
 === Guide and examples
 * See the [[Blocks-Coding-Guide]] to learn how to write blocks in python.
-* See the following [[example python blocks|https://github.com/guruofquality/grextras/blob/master/python/block_gateway.py]].
+* See the following [[example python blocks|https://github.com/guruofquality/grextras/blob/master/python/qa_block_gateway.py]].
 
 == Feature - PMT Extensions
 
