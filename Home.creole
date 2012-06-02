@@ -38,6 +38,18 @@ Users can:
 
 == Feature - PMT Extensions
 
+Whats a PMT? The serialization library used for stream tags and message passing.
+See [[pmt.h|http://gnuradio.org/cgit/gnuradio.git/tree/gruel/src/include/gruel/pmt.h]]
+for more details.
+
+The goal behind this feature was to make memory allocation more efficient when using PMTs for message passing. Just like the GNU Radio scheduler preallocates buffers to reuse at runtime, so should users have the ability to reuse PMTs to avoid allocation in the fast path.
+
+=== Mutable PMT blob type
+
+https://github.com/guruofquality/grextras/blob/master/include/gruel/pmt_blob.h
+
+=== PMT manager object
+
 == Feature - Message Passing
 
 == Feature - Templated Blocks
