@@ -118,6 +118,8 @@ Using messages, the packet boundary is preserved between the TCP packet and the 
 
 == Feature - New block API
 
+{{http://i.imgur.com/WKafA.png|new}}
+
 To support these various features, GrExtras has its own block interface. This interface supports message passing and is the basis for the python blocks implementation as well. GNU Radio offers gr_block, gr_sync_bloc, gr_decim_block, and gr_interp_block, each having a different API for different producer/consumer modes. However, this interface can provide one API for all stream production/consumption models of operation.
 
 The GrExtras block interface has only one constructor and one type of work function to overload.
@@ -129,6 +131,8 @@ you can still have fun coding to this new API. See
 for more details.
 
 == Feature - Templated Blocks
+
+{{http://i.imgur.com/80chV.png|dino}}
 
 Here at the GrExtras project, we like to find new and efficient ways to accomplish mundane tasks. Consider the example of the adder block in GNU Radio; for each data type we would like to support, a new block must be created, where most of the implementation is simply copy-pasta (gr_add_ff, gr_add_ii....).
 
@@ -143,6 +147,8 @@ Not only was that simple and fun, but its also easy to integrate an alternative 
 * [[Add implementation|https://github.com/guruofquality/grextras/blob/master/lib/add.cc]]
 
 == Feature - New Blocks
+
+{{http://i.imgur.com/WKafA.png|new}}
 
 Here is a brief summary of the blocks GrExtras has to offer:
 
