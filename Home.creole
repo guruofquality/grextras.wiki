@@ -1,3 +1,5 @@
+{{http://i.imgur.com/EjkW6.png|grextras logo}}
+
 The GrExtras project provides a set of extensions and features to the GNU Radio Project.
 GrExtras can be compiled against and used with any recent gnuradio installation.
 See the [[README|https://github.com/guruofquality/grextras/blob/master/README.txt]]
