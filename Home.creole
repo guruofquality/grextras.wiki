@@ -36,3 +36,8 @@ Users can:
 * See the [[Blocks-Coding-Guide]] to learn how to write blocks in python.
 * See the following [[file|https://github.com/guruofquality/grextras/blob/master/python/block_gateway.py]] for example python blocks.
 
+== Feature - PMT Extensions
+
+== Feature - Message Passing
+
+== Feature - Templated Blocks
