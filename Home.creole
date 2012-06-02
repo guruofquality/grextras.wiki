@@ -55,7 +55,7 @@ Many of the message passing blocks in this project exclusively use blobs to form
 
 The PMT blob extensions turn blob from an immutable data type into a mutable type. Basically, a user can create an uninitialized blob, resize it, and get a writable pointer to fill the blob with data. This way, a user can allocate a pool of blobs a init-time, and simply reuse them at runtime, but more on that in the PMT manager section.
 
-Also, python wrappers are provided for the blob type so users can get access to the blob's memory as a numpy data type, and read from and write to the memory.
+Also, python wrappers are provided for the blob type so users can get access to the blob's memory in python, as a numpy data type, and read from and write to the memory.
 
 === PMT manager object
 
