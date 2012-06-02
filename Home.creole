@@ -128,8 +128,18 @@ you can still have fun coding to this new API. See
 [[block.h|https://github.com/guruofquality/grextras/blob/master/include/gnuradio/block.h]]
 for more details.
 
-
-
 == Feature - Templated Blocks
+
+Here at the GrExtras project, we like to find new and efficient ways to accomplish mundane tasks. Consider the example of the adder block in GNU Radio; for each data type we would like to support, a new block must be created, where most of the implementation is simply copy-pasta (gr_add_ff, gr_add_ii....).
+
+Now, one my save some effort by generating each copy with a simple sed script. Or, we can make use of the native C++ features, namely, C++ templates. By using templates, we can write one interface, one templated implementation, and instantiate it for each data type we desire to support.
+
+Lets see some examples:
+* [[Subtract header|https://github.com/guruofquality/grextras/blob/master/include/gnuradio/extras/subtract.h]]
+* [[Subtract implementation|https://github.com/guruofquality/grextras/blob/master/lib/subtract.cc]]
+
+Not only was that simple and fun, but its also easy to integrate an alternative work function; for example, calling into a volk routine:
+* [[Add header|https://github.com/guruofquality/grextras/blob/master/include/gnuradio/extras/add.h]]
+* [[Add implementation|https://github.com/guruofquality/grextras/blob/master/lib/add.cc]]
 
 == Feature - Misc Blocks
