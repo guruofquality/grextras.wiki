@@ -118,6 +118,18 @@ Using messages, the packet boundary is preserved between the TCP packet and the 
 
 == Feature - New block API
 
+To support these various features, GrExtras has its own block interface. This interface supports message passing and is the basis for the python blocks implementation as well. GNU Radio offers gr_block, gr_sync_bloc, gr_decim_block, and gr_interp_block, each having a different API for different producer/consumer modes. However, this interface can provide one API for all stream production/consumption models of operation.
+
+The GrExtras block interface has only one constructor and one type of work function to overload.
+All of the other familiar class methods are present. The user simply sets the auto consume mode and relative rate, and whoolah, the same work function API is applicable to all producer/consumer modes.
+
+So, if you are not message passing, or writing blocks in python,
+you can still have fun coding to this new API. See
+[[block.h|https://github.com/guruofquality/grextras/blob/master/include/gnuradio/block.h]]
+for more details.
+
+
+
 == Feature - Templated Blocks
 
 == Feature - Misc Blocks
