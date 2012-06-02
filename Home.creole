@@ -7,6 +7,8 @@ for build and installation instructions.
 
 == Feature - Python Blocks
 
+{{http://i.imgur.com/o5c6Z.png|python logo}}
+
 The typical GNU Radio coding model is
 # write signal processing in C++
 # connect the flow graph in python
