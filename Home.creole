@@ -142,4 +142,34 @@ Not only was that simple and fun, but its also easy to integrate an alternative 
 * [[Add header|https://github.com/guruofquality/grextras/blob/master/include/gnuradio/extras/add.h]]
 * [[Add implementation|https://github.com/guruofquality/grextras/blob/master/lib/add.cc]]
 
-== Feature - Misc Blocks
+== Feature - New Blocks
+
+Here is a brief summary of the blocks GrExtras has to offer:
+
+=== Message passing blocks
+* Blob to stream - message/blob domain to stream domain
+* Stream to blob - stream domain to message/blob domain
+* Blob to socket - message/blob domain to udp/tcp socket
+* Socket to blob - udp/tcp socket to message/blob domain
+* Blob to filedes - message/blob domain to file descriptor
+* Filedes to blob - file descriptor to message/blob domain
+* Tun/Tap - a tuntap interface with blob IO
+* Packet framer - blob input, framed bytes output
+* Packet deframer - bytes input, deframed blob output
+* UHD async msg source - reimplementation with message passing
+
+=== Math operator blocks
+* add, subtract, multiply, divide
+* add const, multiply const
+* vector forms of all blocks
+* volk optimizations w/ float32
+* fixed point arithmetic is supported
+
+=== Performance blocks
+* Signal source - look-up table optimized signal source
+* Noise source - look-up table optimized noise source
+
+=== Misc blocks
+* Stream selector - runtime configurable stream muxing
+** No need to start and stop the flow graph!
+* Delay - block with runtime configurable delay of output
