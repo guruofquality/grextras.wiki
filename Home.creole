@@ -75,7 +75,7 @@ Because the user can block on the manager, waiting for PMTs to be returned,
 we can effectively block the upstream from processing while waiting on the downstream
 to use and free our PMT resource. 
 
-=== API and examples
+=== API reference and examples
 
 * See [[pmt_blob.h|
 https://github.com/guruofquality/grextras/blob/master/include/gruel/pmt_blob.h]] header for API info.
@@ -85,4 +85,34 @@ https://github.com/guruofquality/grextras/blob/master/include/gruel/pmt_mgr.h]] 
 
 == Feature - Message Passing
 
+{{http://i.imgur.com/mSgkc.png|msg in a bottle}}
+
+The message passing feature allows blocks to pass arbitrary messages to downstream consumers.
+Messages can be anything: data packets which allows the user to implement a packet layer,
+or control packets so the user can implement a control plane. The sky is the limit.
+
+The ability to consume messages and produce messages is implemented as new API calls in the user's custom block. The source and destination of messages, much like streaming data, are determined by the top-level 
+connections of the user's flow graph.
+
+=== Implementation details
+
+The messages are actually just gr_tag_t, the same type used for stream tags;
+and the message passing is implemented on top of the existing stream tag interface.
+Therefore, the message passing implementation is merely abstracts away the streaming part of stream tags to give the user nothing but messages.
+
+The advantage to this implementation: to do message passing, no scheduler or gnuradio companion modifications are necessary to use message passing. Simply connect message passing ports like normal streaming ports and the GrExtras implementation will do the rest.
+
+The downside to this implementation: GNU Radio streams do not implement a one-to-many model. If you need multiple message sources to one message sink, simply use an interleave block with a size of 1.
+
+=== API reference and examples
+
+* See [[block.h|https://github.com/guruofquality/grextras/blob/master/include/gnuradio/block.h]] for API details.
+* See the message passing section in the [[Blocks-Coding-Guide]].
+* See [[python examples|https://github.com/guruofquality/grextras/blob/master/python]]
+* See [[c++ examples|https://github.com/guruofquality/grextras/tree/master/lib]]
+
+== Feature - New block API
+
 == Feature - Templated Blocks
+
+== Feature - Misc Blocks
