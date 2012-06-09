@@ -5,6 +5,8 @@ GrExtras can be compiled against and used with any recent gnuradio installation.
 See the [[README|https://github.com/guruofquality/grextras/blob/master/README.txt]]
 for build and installation instructions.
 
+* Dive right in with the [[Blocks-Coding-Guide]]!
+
 == Feature - Python Blocks
 
 {{http://i.imgur.com/o5c6Z.png|python logo}}
@@ -74,6 +76,33 @@ Also, the PMT manager creates the concept of backpressure for stream tags and me
 Because the user can block on the manager, waiting for PMTs to be returned,
 we can effectively block the upstream from processing while waiting on the downstream
 to use and free our PMT resource. 
+
+=== PMT to/from Python
+
+The PMT library obviously has its uses, but it can be cumbersome to make and later extract arbitrary netstings of PMT objects. Fortunately, when coding in Python, this is no longer necessary with the pmt.from_python and pmt.to_python function calls. 
+
+Arbitrary nesting of native python types and PMT types can be effortlessly converted between python native types and PMT objects. Almost all native python types are supported, the list of supported types includes:
+
+* None
+* bool
+* string
+* int, float, complex
+* dict, list, tuple
+* numpy arrays
+
+Example using pmt.to_python:
+{{{
+from gruel import pmt
+a_pmt_obj = pmt.PMT_T
+a_python_obj = pmt.to_python(a_pmt_obj)
+}}}
+
+Example using pmt.from_python:
+{{{
+from gruel import pmt
+a_python_obj = True
+a_pmt_obj = pmt.from_python(a_python_obj)
+}}}
 
 === API reference and examples
 
