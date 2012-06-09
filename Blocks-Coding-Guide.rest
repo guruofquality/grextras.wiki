@@ -536,7 +536,7 @@ message ports are simply normal stream ports.
 When a block has a message sink,
 the port index is number of regular input ports + 0.
 When the block has message sources,
-the port indexes are the number of regular output ports + group index.
+the port indexes are the number of regular output ports + message port index.
 
 Example messages port construction in c++
 ::
@@ -674,11 +674,9 @@ Example writing messages in c++
 
 Some observations:
 
-* The destination of the message is determined by the group index
+* The destination of the message is determined by the message port index
 
-  * The group index is actually a port index after the normal stream ports
-
-  * More on groups in the following section
+  * This index is actually a port indexed after the normal stream ports
 
 * The post_msg() call returns immediately (non-blocking)
 
