@@ -191,7 +191,7 @@ API reference and examples
 Feature - Blocks and API
 ------------------------------------------------------------------------
 
-.. image:: http://i.imgur.com/WKafA.png
+.. image:: http://i.imgur.com/gTnhK.png
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 The GrExtras block API
