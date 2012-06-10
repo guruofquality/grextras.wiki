@@ -246,6 +246,7 @@ Here is a brief summary of the blocks GrExtras has to offer:
 * Packet framer - blob input, framed bytes output
 * Packet deframer - bytes input, deframed blob output
 * UHD async msg source - reimplementation with message passing
+* PMT RPC block - make remote calls on an object with message passing
 
 **Math operator blocks**
 
