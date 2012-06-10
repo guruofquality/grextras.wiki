@@ -9,6 +9,8 @@ or dive right in with the Blocks-Coding-Guide_.
 .. _README: https://github.com/guruofquality/grextras/blob/master/README.txt
 .. _Blocks-Coding-Guide: https://github.com/guruofquality/grextras/wiki/Blocks-Coding-Guide
 
+----------
+
 ------------------------------------------------------------------------
 Feature - Python Blocks
 ------------------------------------------------------------------------
@@ -52,6 +54,8 @@ Guide and examples
 * See the following `example python blocks`_.
 
 .. _example python blocks: https://github.com/guruofquality/grextras/blob/master/python/qa_block_gateway.py
+
+----------
 
 ------------------------------------------------------------------------
 Feature - PMT Extensions
@@ -140,6 +144,8 @@ API reference and examples
 .. _pmt_mgr.h: https://github.com/guruofquality/grextras/blob/master/include/gruel/pmt_mgr.h
 .. _stream_to_blob.cc: https://github.com/guruofquality/grextras/blob/master/lib/stream_to_blob.cc
 
+----------
+
 ------------------------------------------------------------------------
 Feature - Message Passing
 ------------------------------------------------------------------------
@@ -186,6 +192,8 @@ API reference and examples
 .. _block.h: https://github.com/guruofquality/grextras/blob/master/include/gnuradio/block.h
 .. _python examples: https://github.com/guruofquality/grextras/blob/master/python
 .. _c++ examples: https://github.com/guruofquality/grextras/tree/master/lib
+
+----------
 
 ------------------------------------------------------------------------
 Feature - Blocks and API
