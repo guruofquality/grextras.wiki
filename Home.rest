@@ -188,10 +188,14 @@ API reference and examples
 .. _c++ examples: https://github.com/guruofquality/grextras/tree/master/lib
 
 ------------------------------------------------------------------------
-Feature - New block API
+Feature - Blocks and API
 ------------------------------------------------------------------------
 
 .. image:: http://i.imgur.com/WKafA.png
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The GrExtras block API
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 To support these various features, GrExtras has its own block interface. This interface supports message passing and is the basis for the python blocks implementation as well. GNU Radio offers gr_block, gr_sync_bloc, gr_decim_block, and gr_interp_block, each having a different API for different producer/consumer modes. However, this interface can provide one API for all stream production/consumption models of operation.
 
@@ -201,11 +205,9 @@ All of the other familiar class methods are present. The user simply sets the au
 So, if you are not message passing, or writing blocks in python,
 you can still have fun coding to this new API. See block.h_ for more details.
 
-------------------------------------------------------------------------
-Feature - Templated Blocks
-------------------------------------------------------------------------
-
-.. image:: http://i.imgur.com/80chV.png
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Cool! templated blocks
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Here at the GrExtras project, we like to find new and efficient ways to accomplish mundane tasks. Consider the example of the adder block in GNU Radio; for each data type we would like to support, a new block must be created, where most of the implementation is simply copy-pasta (gr_add_ff, gr_add_ii....).
 
@@ -226,17 +228,13 @@ Not only was that simple and fun, but its also easy to integrate an alternative 
 .. _Add header: https://github.com/guruofquality/grextras/blob/master/include/gnuradio/extras/add.h
 .. _Add implementation: https://github.com/guruofquality/grextras/blob/master/lib/add.cc
 
-------------------------------------------------------------------------
-Feature - New Blocks
-------------------------------------------------------------------------
-
-.. image:: http://i.imgur.com/WKafA.png
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+List of blocks in this project
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Here is a brief summary of the blocks GrExtras has to offer:
 
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Message passing blocks
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Message passing blocks**
 
 * Blob to stream - message/blob domain to stream domain
 * Stream to blob - stream domain to message/blob domain
@@ -249,9 +247,7 @@ Message passing blocks
 * Packet deframer - bytes input, deframed blob output
 * UHD async msg source - reimplementation with message passing
 
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Math operator blocks
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Math operator blocks**
 
 * add, subtract, multiply, divide
 * add const, multiply const
@@ -259,16 +255,12 @@ Math operator blocks
 * volk optimizations w/ float32
 * fixed point arithmetic is supported
 
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Performance blocks
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Performance blocks**
 
 * Signal source - look-up table optimized signal source
 * Noise source - look-up table optimized noise source
 
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Misc blocks
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Misc blocks**
 
 * Stream selector - runtime configurable stream muxing
 
