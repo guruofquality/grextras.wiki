@@ -7,8 +7,6 @@ The block interface has one consistent interface for authoring a block
 that provides access to work function, stream tags, and message passing.
 All interfaces exposed by the API are equally available in python and C++.
 
-See gnuradio/extras/block.h for reference
-
 .. contents:: Table of Contents
 
 ------------------------------------------------------------------------
