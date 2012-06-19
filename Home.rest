@@ -18,8 +18,9 @@ Feature - Python Blocks
 .. image:: http://i.imgur.com/o5c6Z.png
 
 The typical GNU Radio coding model is
-# write signal processing in C++
-# connect the flow graph in python
+
+#. write signal processing in C++
+#. connect the flow graph in python
 
 This is smart. Python is not fast, but efficient to code. C++ is faster, but more effort is required. But why not code the signal processing blocks themselves in python?
 
