@@ -520,19 +520,16 @@ Blocks can accept incoming messages and post messages to downstream blocks.
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Creating message ports
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-The block constructor takes a message signature paramater for the constructor.
+The block constructor takes a message signature parameter for the constructor.
 The constructor specifies two things:
 
-* If the block has a message sink/input (default none).
-
-  * A block can only have one message input.
-
+* The number of message sinks/inputs (default 0).
 * The number of message sources/outputs (default 0).
 
 From the perspective of the scheduler,
 message ports are simply normal stream ports.
-When a block has a message sink,
-the port index is number of regular input ports + 0.
+When a block has message sinks,
+the port index is number of regular input ports + message port index.
 When the block has message sources,
 the port indexes are the number of regular output ports + message port index.
 
@@ -545,7 +542,7 @@ Example messages port construction in c++
             gnuradio::block(
                 "my block", in_sig, out_sig,
                 //message IO: has sink port, and 2 source ports
-                msg_signature(true, 2)
+                msg_signature(1, 2)
             )
         ){
             //constructor stuff
@@ -561,7 +558,7 @@ Example messages port construction in python
             gr.block.__init__(
                 self, name="my block", in_sig=[...], out_sig=[...],
                 #message IO: has sink port, and 2 source ports
-                has_msg_input=True, num_msg_outputs=2
+                num_msg_inputs=1, num_msg_outputs=2
             )
             #constructor stuff
 
@@ -624,6 +621,8 @@ Some observations:
 * Every block has exactly 1 message queue
 
   * Messages from all upstream producers will go into this queue
+
+  * The offset parameter of the message specifies the source port index
 
 * The pop_msg_queue() call will block forever until a message is produced
 
