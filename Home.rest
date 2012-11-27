@@ -5,6 +5,19 @@ GrExtras can be compiled against and used with any recent gnuradio installation.
 See the README_ for build and installation instructions,
 or dive right in with the Blocks-Coding-Guide_.
 
+----------
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+GNU Radio Advanced scheduler support
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/Bxs2Y.png
+
+GRAS - The GNU Radio advanced scheduler now natively supports all of the features in GrExtras.
+The next branch of GrExtras is blocks-only and compiled against GRAS for the features. Simply install GRAS to automatically get GrExtras next branch as a submodule: https://github.com/guruofquality/gras/wiki
+
+----------
+
 .. contents:: Table of Contents
 .. _README: https://github.com/guruofquality/grextras/blob/master/README.txt
 .. _Blocks-Coding-Guide: https://github.com/guruofquality/grextras/wiki/Blocks-Coding-Guide
