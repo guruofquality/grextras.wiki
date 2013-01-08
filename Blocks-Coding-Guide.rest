@@ -393,8 +393,8 @@ The adder revisited as a basic block in python
 
         def work(self, input_items, output_items):
             #buffer references
-            in0 = input_items[0]
-            in1 = input_items[1]
+            in0 = input_items[0][:len(output_items[0])]
+            in1 = input_items[1][:len(output_items[0])]
             out = output_items[0]
 
             #process data
