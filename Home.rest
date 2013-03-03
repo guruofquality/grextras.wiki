@@ -16,6 +16,11 @@ GNU Radio Advanced scheduler support
 GRAS - The GNU Radio advanced scheduler now natively supports all of the features in GrExtras.
 The next branch of GrExtras is blocks-only and compiled against GRAS for the features. Simply install GRAS to automatically get GrExtras next branch as a submodule: https://github.com/guruofquality/gras/wiki
 
+.. image:: http://i.imgur.com/2U8vLfb.png
+
+Read about the next branch blocks in GrExtras:
+https://github.com/guruofquality/grextras/wiki/Nextblocks
+
 ----------
 
 .. contents:: Table of Contents
