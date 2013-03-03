@@ -1,0 +1,197 @@
+This page is a summary of the blocks on the next branch of the grextras project.
+These blocks provide unique and useful functionality not found in mainline GNU Radio.
+Also, these blocks act as a demonstration of the advanced functionality and API found in GRAS.
+
+See the GRAS wiki for more: https://github.com/guruofquality/gras/wiki
+
+.. contents:: Table of Contents
+
+-------------------------------------------------------------------------
+Packet passing blocks
+-------------------------------------------------------------------------
+
+The following blocks make use of the message passing capabilities of GRAS to pass bounded message between blocks.
+These blocks use the gras::PacketMsg type to pass a reference counted buffer + metadata between blocks.
+
+Definition of the packet message type:
+https://github.com/guruofquality/gras/blob/master/include/gras/tags.hpp
+
+See the code guide for API reference:
+https://github.com/guruofquality/gras/wiki/Codeguide#wiki-messages
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Packet framer/deframer
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/Kl8KkJm.png
+
+The packet framer and deframer are based off the blocks of the same name in gr-digital.
+These blocks are written in python and use the gr-digital packet utils for framing.
+However, the gr-digital blocks are meant to integrate with a hand-coded python MAC layer;
+so they cant really be used in a modular block environment, let-alone in GRC.
+These blocks differ because:
+
+* The packet framer accepts messages as input, and outputs a byte stream to a modulator
+* The packet deframer accepts a byte stream from a demodultor, and outputs messages
+
+Source for these blocks:
+
+* https://github.com/guruofquality/grextras/blob/next/python/grextras/GrExtras_Packet.py
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Socket and TUN/TAP block
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/coPJcDp.png
+
+The socket and TUN/TAP block provide a message IO interface to a socket,
+or in the case of TUN/TAP a specially setup file descriptor.
+
+The socket block may encompass a TCP or UDP server or client (4 cases).
+This is intended to help users easily get packetized data into and out of flowgraphs,
+and to maintain those packet boundaires in the flow graph.
+Imagine streaming a VLC media source to a socket for consumption in a flow graph;
+or a socket based instant message protocol over the air using GNU Radio flow graphs!
+
+The TUN/TAP block provides a similar interface, but instead, to a virtual network device.
+A little history: the original GNU Radio two-way comms apps used TUN/TAP to create a lazy send and repead MAC layer over TCP.
+This is highly discouraged! Read more about TUN/TAP here: http://en.wikipedia.org/wiki/TUN/TAP
+
+Source for these blocks:
+
+* https://github.com/guruofquality/grextras/blob/next/lib/tcp_socket_message.hpp
+* https://github.com/guruofquality/grextras/blob/next/lib/udp_socket_message.hpp
+* https://github.com/guruofquality/grextras/blob/next/lib/socket_message.cpp
+* https://github.com/guruofquality/grextras/blob/next/lib/tuntap.cpp
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Stream to/from datagram
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/iIMac11.png
+
+The stream to datagram and datagram to stream blocks allow the user
+to go between a stream domain to a packet message domain.
+Though largely used for testing purposes,
+one can imagine slicing up a contiguous stream into discrete messages,
+and vice-versa; reassembling a contiguoys stream from discrete messages.
+
+Also noteworthy: these blocks are completely zero-copy, so they have very little overhead.
+This is because the stream domain and the packet message type use the same underlying buffer primitive,
+the blocks do very little more than copy a reference to a buffer between the domains.
+
+Source for these blocks:
+
+* https://github.com/guruofquality/grextras/blob/next/lib/datagram_to_stream.cpp
+* https://github.com/guruofquality/grextras/blob/next/lib/stream_to_datagram.cpp
+
+-------------------------------------------------------------------------
+Templated data types
+-------------------------------------------------------------------------
+
+The following blocks make use of C++ templating to effectivly write one block,
+but get an implementation for many different data types.
+As opposed to generating the code N times, this model flows more nicely with the C++ paradigm.
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Math operators
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/OjA06u0.png
+
+**Awesome 1:** The add and multiply math blocks make use of VOLK (vector optimized library) to implement work functions.
+In these blocks, we make use of C++'s template overloading to integrate the VOLK routine.
+
+**Awesome 2:** All of the multi-input blocks are faster than their GNU Radio equivalents because they avoid an unnecessary memcpy.
+Please note that this isnt due to a particular GRAS advancement, its just a different implemention.
+
+**Awesome 3:** Because these math blocks are all synchronous 1:1 ratio blocks,
+they also demonstrate the GRAS feature of buffer inlining.
+See code guide for more: https://github.com/guruofquality/gras/wiki/Codeguide#wiki-automatic-buffer-inlining
+
+Source for these blocks:
+
+* https://github.com/guruofquality/grextras/blob/next/lib/add.cpp
+* https://github.com/guruofquality/grextras/blob/next/lib/multiply.cpp
+* etc...
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Source blocks
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/iMGKtCw.png
+
+The noise and signal source blocks are much like the similarly named blocks in mainline GNU Radio.
+However, these blocks pre-calculate a sample look-up-table for lower runtime overhead (better performance).
+
+Source for these blocks:
+
+* https://github.com/guruofquality/grextras/blob/next/lib/signal_source.cpp
+* https://github.com/guruofquality/grextras/blob/next/lib/noise_source.cpp
+
+-------------------------------------------------------------------------
+Misc zero-copy blocks
+-------------------------------------------------------------------------
+
+This section contains misc zero copy blocks that didn't fit into another section.
+You may find some of these blocks useful!
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Stream selector
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/n1ECqeL.png
+
+The stream selector allows the user to dynamically (at runtime)
+change the destination of an input stream to any one of the output ports.
+Stream selector uses GRAS's zero-copy API to
+simply forward stream buffers from input ports to output ports.
+Stream tags are also forwarded properly.
+
+https://github.com/guruofquality/gras/wiki/Codeguide#wiki-passive-workflows
+
+Source for this block:
+
+* https://github.com/guruofquality/grextras/blob/next/lib/stream_selector.cpp
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Delay block
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/tXgjUEs.png
+
+The delay block has a configurable runtime delay setting,
+which inserts or removes samples from a stream for a specific absolute sample offset.
+This block also uses the zero-copy API to passivly forward buffers.
+
+Source for this block:
+
+* https://github.com/guruofquality/grextras/blob/next/lib/delay.cpp
+
+-------------------------------------------------------------------------
+UHD status and control blocks
+-------------------------------------------------------------------------
+
+TODO!
+
+The UHD status block provides a message-based access to the USRP sensors API.
+
+The UHD control block provides a message-based control to the USRP controls like streaming and tuning.
+
+Source for these blocks:
+
+* https://github.com/guruofquality/grextras/blob/next/lib/uhd_control_port.cpp
+* https://github.com/guruofquality/grextras/blob/next/lib/uhd_status_port.cpp
+
+-------------------------------------------------------------------------
+Stats server block
+-------------------------------------------------------------------------
+
+.. image:: http://i.imgur.com/xLc2sK8.png
+
+This block runs an HTML server which drives GRAS's web-based status monitor GUI.
+There is actually little implementation of this block in GrExtras,
+its just that GRAS exports a scheduler API, not blocks;
+so this block is in the GrExtras package.
+
+TODO: a link to the status monitor wiki, when its ready!
