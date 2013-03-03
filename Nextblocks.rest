@@ -1,3 +1,5 @@
+.. image:: http://i.imgur.com/2U8vLfb.png
+
 This page is a summary of the blocks on the next branch of the grextras project.
 These blocks provide unique and useful functionality not found in mainline GNU Radio.
 Also, these blocks act as a demonstration of the advanced functionality and API found in GRAS.
