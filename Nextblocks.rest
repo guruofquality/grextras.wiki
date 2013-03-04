@@ -196,4 +196,5 @@ There is actually little implementation of this block in GrExtras,
 its just that GRAS exports a scheduler API, not blocks;
 so this block is in the GrExtras package.
 
-TODO: a link to the status monitor wiki, when its ready!
+See status monitor wiki page for more info:
+https://github.com/guruofquality/gras/wiki/Stats
