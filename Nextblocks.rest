@@ -171,18 +171,15 @@ Source for this block:
 * https://github.com/guruofquality/grextras/blob/next/lib/delay.cpp
 
 -------------------------------------------------------------------------
-UHD status and control blocks
+UHD status block
 -------------------------------------------------------------------------
 
 TODO!
 
 The UHD status block provides a message-based access to the USRP sensors API.
 
-The UHD control block provides a message-based control to the USRP controls like streaming and tuning.
-
 Source for these blocks:
 
-* https://github.com/guruofquality/grextras/blob/next/lib/uhd_control_port.cpp
 * https://github.com/guruofquality/grextras/blob/next/lib/uhd_status_port.cpp
 
 -------------------------------------------------------------------------
