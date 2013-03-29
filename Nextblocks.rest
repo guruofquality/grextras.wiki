@@ -183,15 +183,15 @@ Source for these blocks:
 * https://github.com/guruofquality/grextras/blob/next/lib/uhd_status_port.cpp
 
 -------------------------------------------------------------------------
-Stats server block
+Query server block
 -------------------------------------------------------------------------
 
 .. image:: http://i.imgur.com/xLc2sK8.png
 
-This block runs an HTML server which drives GRAS's web-based status monitor GUI.
+This block runs an HTML server which drives GRAS's web-based monitor GUI.
 There is actually little implementation of this block in GrExtras,
 its just that GRAS exports a scheduler API, not blocks;
 so this block is in the GrExtras package.
 
-See status monitor wiki page for more info:
+See GRAS query client wiki page for more info:
 https://github.com/guruofquality/gras/wiki/Stats
