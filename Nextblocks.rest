@@ -48,6 +48,8 @@ Socket and TUN/TAP block
 
 The socket and TUN/TAP block provide a message IO interface to a socket,
 or in the case of TUN/TAP a specially setup file descriptor.
+The implementations are highly efficient with memory allocation overhead
+at runtime by reusing pre-allocated buffers from the scheduler.
 
 The socket block may encompass a TCP or UDP server or client (4 cases).
 This is intended to help users easily get packetized data into and out of flowgraphs,
