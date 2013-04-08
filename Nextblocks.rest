@@ -176,13 +176,15 @@ Source for this block:
 UHD status block
 -------------------------------------------------------------------------
 
-TODO!
+TODO - screen shots needed!
 
 The UHD status block provides a message-based access to the USRP sensors API.
+The UHD control block registers handlers into the property tree so other blocks or IP in the flow-graph can seamlessly access the properties of the USRP in a programmatic fashion.
 
 Source for these blocks:
 
 * https://github.com/guruofquality/grextras/blob/next/lib/uhd_status_port.cpp
+* https://github.com/guruofquality/grextras/blob/next/lib/uhd_control_port.cpp
 
 -------------------------------------------------------------------------
 Query server block
