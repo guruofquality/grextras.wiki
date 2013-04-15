@@ -173,24 +173,38 @@ Source for this block:
 * https://github.com/guruofquality/grextras/blob/next/lib/delay.cpp
 
 -------------------------------------------------------------------------
-UHD status block
+Misc UHD blocks
 -------------------------------------------------------------------------
 
-TODO - screen shots needed!
+.. image:: http://i.imgur.com/l0fdpfv.png
+
+Various USRP related blocks taking advantage of GRAS features.
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UHD status block
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The UHD status block provides a message-based access to the USRP sensors API.
-The UHD control block registers handlers into the property tree so other blocks or IP in the flow-graph can seamlessly access the properties of the USRP in a programmatic fashion.
 
-Source for these blocks:
+Source for this block:
 
 * https://github.com/guruofquality/grextras/blob/next/lib/uhd_status_port.cpp
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UHD control block
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The UHD control block registers handlers into the property tree so other blocks or IP in the flow-graph can seamlessly access the properties of the USRP in a programmatic fashion.
+
+Source for this block:
+
 * https://github.com/guruofquality/grextras/blob/next/lib/uhd_control_port.cpp
 
 -------------------------------------------------------------------------
 Query server block
 -------------------------------------------------------------------------
 
-.. image:: http://i.imgur.com/xLc2sK8.png
+.. image:: http://i.imgur.com/eMHG4te.png
 
 This block runs an HTML server which drives GRAS's web-based monitor GUI.
 There is actually little implementation of this block in GrExtras,
