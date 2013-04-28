@@ -155,6 +155,11 @@ can be directly written by upstream blocks and read by downstream blocks.
 Read more on the official page for this block:
 https://github.com/guruofquality/gras/wiki/Opencl
 
+Sources for this block:
+
+* https://github.com/guruofquality/grextras/blob/next/lib/opencl_block.cpp
+* https://github.com/guruofquality/grextras/blob/next/lib/opencl_buffer.hpp
+
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Stream selector
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
