@@ -141,6 +141,21 @@ This section contains misc zero copy blocks that didn't fit into another section
 You may find some of these blocks useful!
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OpenCL block
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/WWeapXl.png
+
+The OpenCL block allows a user to interface with an OpenCL compatible device, like a GPU.
+This block handles most of the complications of using the OpenCL API.
+All the user has to do is feed the block a .cl file with the kernel source and click run!
+This block makes use of GRAS's special buffer model so memory allocated from OpenCL
+can be directly written by upstream blocks and read by downstream blocks.
+
+Read more on the official page for this block:
+https://github.com/guruofquality/gras/wiki/Opencl
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Stream selector
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
