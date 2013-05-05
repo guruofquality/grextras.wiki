@@ -104,8 +104,11 @@ using one of the other blocks in this project.
 
 The de-serialization block performs the reverse operation.
 The input to this block is a gras::PacketMsg containing a VRL packet.
-This packet is unpacked and streams, tags, and messages are posted
+This packet is unpacked: Streams, tags, and messages are posted
 to the appropriate output port.
+The de-serialization block also performs alignment recovery
+of the VRL packet because file storage and network streams
+do not preserve the boundaries of the packet.
 
 **VITA usage:**
 
