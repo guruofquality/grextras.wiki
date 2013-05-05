@@ -69,6 +69,12 @@ Source for these blocks:
 * https://github.com/guruofquality/grextras/blob/next/lib/tuntap.cpp
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+De/Serialization IO blocks
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/NZVzGFA.png
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Stream to/from datagram
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -88,6 +94,10 @@ Source for these blocks:
 
 * https://github.com/guruofquality/grextras/blob/next/lib/datagram_to_stream.cpp
 * https://github.com/guruofquality/grextras/blob/next/lib/stream_to_datagram.cpp
+
+
+----
+
 
 -------------------------------------------------------------------------
 Templated data types
@@ -132,6 +142,10 @@ Source for these blocks:
 
 * https://github.com/guruofquality/grextras/blob/next/lib/signal_source.cpp
 * https://github.com/guruofquality/grextras/blob/next/lib/noise_source.cpp
+
+
+----
+
 
 -------------------------------------------------------------------------
 Misc zero-copy blocks
@@ -192,6 +206,10 @@ Source for this block:
 
 * https://github.com/guruofquality/grextras/blob/next/lib/delay.cpp
 
+
+----
+
+
 -------------------------------------------------------------------------
 Misc UHD blocks
 -------------------------------------------------------------------------
@@ -219,6 +237,10 @@ The UHD control block registers handlers into the property tree so other blocks 
 Source for this block:
 
 * https://github.com/guruofquality/grextras/blob/next/lib/uhd_control_port.cpp
+
+
+----
+
 
 -------------------------------------------------------------------------
 Query server block
