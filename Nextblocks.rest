@@ -69,12 +69,6 @@ Source for these blocks:
 * https://github.com/guruofquality/grextras/blob/next/lib/tuntap.cpp
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-De/Serialization IO blocks
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-.. image:: http://i.imgur.com/NZVzGFA.png
-
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Stream to/from datagram
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -94,6 +88,38 @@ Source for these blocks:
 
 * https://github.com/guruofquality/grextras/blob/next/lib/datagram_to_stream.cpp
 * https://github.com/guruofquality/grextras/blob/next/lib/stream_to_datagram.cpp
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+De/Serialization IO blocks
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/NZVzGFA.png
+
+The serialization block accepts arbitrary input on any of its input ports and
+serializes the input into a VITA Radio Link Layer encapsulation.
+The input can be typical item stream, tagged streams, or messages.
+The output of this block is a gras::PacketMsg containing a VRL packet.
+This packet message can be sent over a network, or into a file,
+using one of the other blocks in this project.
+
+The de-serialization block performs the reverse operation.
+The input to this block is a gras::PacketMsg containing a VRL packet.
+This packet is unpacked and streams, tags, and messages are posted
+to the appropriate output port.
+
+**VITA usage:**
+
+* Item streams are encapsulated into VITA's IF data packet
+* Streams are kept in the original binary format within the packet
+* Message and tags are encapsulated in an extension context packet
+* Messages and tags are serialized with boost's text archive module
+* The stream ID (SID) of the VITA packet represents the port number
+* The ticks count (TSF) of the VITA packet represents the tag's offset
+
+Source for these blocks:
+
+* https://github.com/guruofquality/grextras/blob/next/lib/serialize_port.cpp
+* https://github.com/guruofquality/grextras/blob/next/lib/deserialize_port.cpp
 
 
 ----
