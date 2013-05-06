@@ -112,7 +112,7 @@ do not preserve the boundaries of the packet.
 
 **VITA usage:**
 
-* Item streams are encapsulated into VITA's IF data packet
+* Item streams are encapsulated into a VITA49 IF data packet
 * Streams are kept in the original binary format within the packet
 * Message and tags are encapsulated in an extension context packet
 * Messages and tags are serialized with boost's text archive module
