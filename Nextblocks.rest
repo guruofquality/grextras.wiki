@@ -175,13 +175,13 @@ Source for these blocks:
 
 ----
 
-
 -------------------------------------------------------------------------
-Misc zero-copy blocks
+JIT SIMD blocks
 -------------------------------------------------------------------------
 
-This section contains misc zero copy blocks that didn't fit into another section.
-You may find some of these blocks useful!
+The following blocks provide a simple means for users to interface with SIMD units on their PC.
+The JIT (just in time) compilation aspect means users can modify their sources continually
+without dealing in the intricacies compilation and execution. Simply click run in GRC!
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 OpenCL block
@@ -202,6 +202,34 @@ Sources for this block:
 
 * https://github.com/guruofquality/grextras/blob/next/lib/opencl_block.cpp
 * https://github.com/guruofquality/grextras/blob/next/lib/opencl_buffer.hpp
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ORC block
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/Mk5XX6F.png
+
+With the ORC block, users simply provide the block a .orc file and click run.
+The block handles the compilation and execution of the orc kernel automatically.
+The ORC library will compile the .orc code into SIMD instructions optimized
+for the host CPU's SIMD units (SSE, AVX, etc...)
+The ORC language itself is a platform-independent high-level assembly language
+that can represent SIMD operations.
+
+* Homepage for ORC: http://code.entropywave.com/orc/
+
+Source for this block:
+
+* https://github.com/guruofquality/grextras/blob/next/lib/orc_block.cpp
+
+----
+
+-------------------------------------------------------------------------
+Other zero-copy blocks
+-------------------------------------------------------------------------
+
+This section contains misc zero copy blocks that didn't fit into another section.
+You may find some of these blocks useful!
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Stream selector
