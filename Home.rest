@@ -1,8 +1,9 @@
 .. image:: http://i.imgur.com/EjkW6.png
 
-The GrExtras project has a full-featured block set for the new `GNU Radio Advanced Scheduler`_:
+The GrExtras project has a `full-featured block set`_ for the new `GNU Radio Advanced Scheduler`_:
 
 .. _`GNU Radio Advanced Scheduler`: https://github.com/guruofquality/gras/wiki
+.. _`full-featured block set`: https://github.com/guruofquality/grextras/wiki/Nextblocks
 
 +--------------------------------------------------------------------------------------------+
 | .. image:: http://i.imgur.com/qb0UnFD.png                                                  |
