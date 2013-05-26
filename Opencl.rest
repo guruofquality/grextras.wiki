@@ -120,7 +120,7 @@ Suppose a two port adder, then the kernel definition would look like this:
 
 Some very simple examples of kernels can be found in the unit test code:
 
-* https://github.com/guruofquality/grextras/blob/next/tests/opencl_test.py
+* https://github.com/guruofquality/grextras/blob/master/tests/opencl_test.py
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Configuration parameters
@@ -130,7 +130,7 @@ specifically, how work dimensions get sliced up based on global and local sizes.
 Also, there are configuration parameters to control
 
 From the documentation in
-https://github.com/guruofquality/grextras/blob/next/include/grextras/opencl_block.hpp
+https://github.com/guruofquality/grextras/blob/master/include/grextras/opencl_block.hpp
 ::
 
    The global size factor - a kenel execution parameter.
@@ -175,7 +175,7 @@ Therefore, blocks upstream of the OpenCL block write into memory allocated by Op
 and blocks downstream of the OpenCL block read from memory allocated by OpenCL.
 See actual implementation for buffer API usage:
 
-* https://github.com/guruofquality/grextras/blob/next/lib/opencl_buffer.hpp
+* https://github.com/guruofquality/grextras/blob/master/lib/opencl_buffer.hpp
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Pinned memory

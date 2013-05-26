@@ -1,6 +1,6 @@
-.. image:: http://i.imgur.com/2U8vLfb.png
+.. image:: http://i.imgur.com/EjkW6.png
 
-This page is a summary of the blocks on the next branch of the grextras project.
+This page is a summary of the blocks in the grextras project.
 These blocks provide unique and useful functionality not found in mainline GNU Radio.
 Also, these blocks act as a demonstration of the advanced functionality and API found in GRAS.
 
@@ -38,7 +38,7 @@ These blocks differ because:
 
 Source for these blocks:
 
-* https://github.com/guruofquality/grextras/blob/next/python/grextras/GrExtras_Packet.py
+* https://github.com/guruofquality/grextras/block/master/python/grextras/GrExtras_Packet.py
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Socket and TUN/TAP block
@@ -63,10 +63,10 @@ This is highly discouraged! Read more about TUN/TAP here: http://en.wikipedia.or
 
 Source for these blocks:
 
-* https://github.com/guruofquality/grextras/blob/next/lib/tcp_socket_message.hpp
-* https://github.com/guruofquality/grextras/blob/next/lib/udp_socket_message.hpp
-* https://github.com/guruofquality/grextras/blob/next/lib/socket_message.cpp
-* https://github.com/guruofquality/grextras/blob/next/lib/tuntap.cpp
+* https://github.com/guruofquality/grextras/block/master/lib/tcp_socket_message.hpp
+* https://github.com/guruofquality/grextras/block/master/lib/udp_socket_message.hpp
+* https://github.com/guruofquality/grextras/block/master/lib/socket_message.cpp
+* https://github.com/guruofquality/grextras/block/master/lib/tuntap.cpp
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Stream to/from datagram
@@ -86,8 +86,8 @@ the blocks do very little more than copy a reference to a buffer between the dom
 
 Source for these blocks:
 
-* https://github.com/guruofquality/grextras/blob/next/lib/datagram_to_stream.cpp
-* https://github.com/guruofquality/grextras/blob/next/lib/stream_to_datagram.cpp
+* https://github.com/guruofquality/grextras/block/master/lib/datagram_to_stream.cpp
+* https://github.com/guruofquality/grextras/block/master/lib/stream_to_datagram.cpp
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 De/Serialization IO blocks
@@ -121,8 +121,8 @@ do not preserve the boundaries of the packet.
 
 Source for these blocks:
 
-* https://github.com/guruofquality/grextras/blob/next/lib/serialize_port.cpp
-* https://github.com/guruofquality/grextras/blob/next/lib/deserialize_port.cpp
+* https://github.com/guruofquality/grextras/block/master/lib/serialize_port.cpp
+* https://github.com/guruofquality/grextras/block/master/lib/deserialize_port.cpp
 
 
 ----
@@ -154,8 +154,8 @@ See code guide for more: https://github.com/guruofquality/gras/wiki/Codeguide#wi
 
 Source for these blocks:
 
-* https://github.com/guruofquality/grextras/blob/next/lib/add.cpp
-* https://github.com/guruofquality/grextras/blob/next/lib/multiply.cpp
+* https://github.com/guruofquality/grextras/block/master/lib/add.cpp
+* https://github.com/guruofquality/grextras/block/master/lib/multiply.cpp
 * etc...
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -169,8 +169,8 @@ However, these blocks pre-calculate a sample look-up-table for lower runtime ove
 
 Source for these blocks:
 
-* https://github.com/guruofquality/grextras/blob/next/lib/signal_source.cpp
-* https://github.com/guruofquality/grextras/blob/next/lib/noise_source.cpp
+* https://github.com/guruofquality/grextras/block/master/lib/signal_source.cpp
+* https://github.com/guruofquality/grextras/block/master/lib/noise_source.cpp
 
 
 ----
@@ -200,8 +200,8 @@ https://github.com/guruofquality/gras/wiki/Opencl
 
 Sources for this block:
 
-* https://github.com/guruofquality/grextras/blob/next/lib/opencl_block.cpp
-* https://github.com/guruofquality/grextras/blob/next/lib/opencl_buffer.hpp
+* https://github.com/guruofquality/grextras/block/master/lib/opencl_block.cpp
+* https://github.com/guruofquality/grextras/block/master/lib/opencl_buffer.hpp
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ORC block
@@ -220,7 +220,7 @@ that can represent SIMD operations.
 
 Source for this block:
 
-* https://github.com/guruofquality/grextras/blob/next/lib/orc_block.cpp
+* https://github.com/guruofquality/grextras/block/master/lib/orc_block.cpp
 
 ----
 
@@ -247,7 +247,7 @@ https://github.com/guruofquality/gras/wiki/Codeguide#wiki-passive-workflows
 
 Source for this block:
 
-* https://github.com/guruofquality/grextras/blob/next/lib/stream_selector.cpp
+* https://github.com/guruofquality/grextras/block/master/lib/stream_selector.cpp
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Delay block
@@ -261,7 +261,7 @@ This block also uses the zero-copy API to passivly forward buffers.
 
 Source for this block:
 
-* https://github.com/guruofquality/grextras/blob/next/lib/delay.cpp
+* https://github.com/guruofquality/grextras/block/master/lib/delay.cpp
 
 
 ----
@@ -283,7 +283,7 @@ The UHD status block provides a message-based access to the USRP sensors API.
 
 Source for this block:
 
-* https://github.com/guruofquality/grextras/blob/next/lib/uhd_status_port.cpp
+* https://github.com/guruofquality/grextras/block/master/lib/uhd_status_port.cpp
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 UHD control block
@@ -293,7 +293,7 @@ The UHD control block registers handlers into the property tree so other blocks 
 
 Source for this block:
 
-* https://github.com/guruofquality/grextras/blob/next/lib/uhd_control_port.cpp
+* https://github.com/guruofquality/grextras/block/master/lib/uhd_control_port.cpp
 
 
 ----

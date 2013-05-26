@@ -3,7 +3,7 @@
 The GrExtras project has a `full-featured block set`_ for the new `GNU Radio Advanced Scheduler`_:
 
 .. _`GNU Radio Advanced Scheduler`: https://github.com/guruofquality/gras/wiki
-.. _`full-featured block set`: https://github.com/guruofquality/grextras/wiki/Nextblocks
+.. _`full-featured block set`: https://github.com/guruofquality/grextras/wiki/Blocks
 
 +--------------------------------------------------------------------------------------------+
 | .. image:: http://i.imgur.com/qb0UnFD.png                                                  |
@@ -33,8 +33,16 @@ The GrExtras project has a `full-featured block set`_ for the new `GNU Radio Adv
 .. _`Web 2.0 performance monitor`: https://github.com/guruofquality/gras/wiki/Stats
 .. _`Fixes for framework issues`: https://github.com/guruofquality/gras/wiki/Fixedissues
 .. _`Simple and intelligent API`: https://github.com/guruofquality/gras/wiki/Codeguide
-.. _`Feature-full blocks package`: https://github.com/guruofquality/grextras/wiki/NextBlocks
+.. _`Feature-full blocks package`: https://github.com/guruofquality/grextras/wiki/Blocks
 .. _`Advanced python integration`: https://github.com/guruofquality/gras/wiki/Pythonsupport
+
+-------------------------------------------------------------------------
+Summary of blocks
+-------------------------------------------------------------------------
+
+This wiki page contains descriptions of all of the blocks in the GrExtras project:
+
+* Summary: https://github.com/guruofquality/grextras/wiki/Blocks
 
 -------------------------------------------------------------------------
 Build and install
@@ -52,4 +60,4 @@ Many of the experimental features developed in GrExtras have become part of the 
 GrExtras now only contains a block set -- while advanced features become part of the GRAS project.
 However git never forgets, and you can still find the old code and documentation for GrExtras:
 
-* Wiki page for old GrExtras: https://github.com/guruofquality/grextras/wiki/Master
+* Wiki page for old GrExtras: https://github.com/guruofquality/grextras/wiki/Old

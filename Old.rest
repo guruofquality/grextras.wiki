@@ -1,5 +1,10 @@
 .. image:: http://i.imgur.com/EjkW6.png
 
+**Attention:** This is the old GrExtras project page.
+The supporting branch for this page is called grextras_v3.6
+Due to compatibility concerns, this branch will not be
+compatible with the GNU Radio 3.7 API.
+
 The GrExtras project provides a set of extensions and features to the GNU Radio Project.
 GrExtras can be compiled against and used with any recent gnuradio installation.
 See the README_ for build and installation instructions,
