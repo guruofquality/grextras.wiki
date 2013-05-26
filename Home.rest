@@ -28,7 +28,7 @@ The GrExtras project has a `full-featured block set`_ for the new `GNU Radio Adv
 +--------------------------------------------------------------------------------------------+
 
 .. _`DMA support and zero copy`: https://github.com/guruofquality/gras/wiki/Zerocopy
-.. _`OpenCL parallel programming`: https://github.com/guruofquality/gras/wiki/OpenCL
+.. _`OpenCL parallel programming`: https://github.com/guruofquality/grextras/wiki/OpenCL
 .. _`Advanced threading features`: https://github.com/guruofquality/gras/wiki/Threading
 .. _`Web 2.0 performance monitor`: https://github.com/guruofquality/gras/wiki/Stats
 .. _`Fixes for framework issues`: https://github.com/guruofquality/gras/wiki/Fixedissues
