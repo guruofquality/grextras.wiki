@@ -6,8 +6,6 @@ The Clang block compiles the code at runtime and calls the factory function.
 The user can write full run-of-the-mill C++ block this way,
 but without bothering with compilers, cmake, swig, or modtool.
 
-.. contents:: Table of Contents
-
 ---------------------------------------------
 Setup and install
 ---------------------------------------------
@@ -29,7 +27,24 @@ Using Clang block
 Using the Clang block is as simple as providing the block's C++ source code,
 and a few compiler options like flags and include paths.
 Since the block actually executes the Clang compiler,
-include paths are necessary for all library dependencies.
+include paths are necessary for all dependencies.
+
+When using the Clang block in Python, the user must also import
+dependency libraries that are used in the C++ source.
+This should at least include PMC and GRAS, and potentially others.
+
+Import the library in Python by doing:
+::
+
+    import ctypes
+    ctypes.CDLL("libfoo.so", ctypes.RTLD_GLOBAL)
+
+What about block parameters?
+The Clang block cannot export any block class methods to set parameters.
+Fear not, the properties interface allows users to register
+arbitrary setters and getters to access block parameters:
+
+* https://github.com/guruofquality/gras/wiki/Codeguide#wiki-property-interface
 
 See the Clang block header file for parameter documentation:
 
