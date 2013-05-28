@@ -14,11 +14,14 @@ Users will need both the LLVM development environment,
 and the Clang compiler installed.
 Clang development files are not needed
 as Clang is executed at runtime and linked against.
-
 On Ubuntu, getting LLVM and Clang is as simple as:
 ::
 
     sudo apt-get install clang llvm-dev
+
+After installing the LLVM development environment, install GRAS according to the build instructions here:
+
+* https://github.com/guruofquality/gras/wiki/Build
 
 ---------------------------------------------
 Using Clang block
