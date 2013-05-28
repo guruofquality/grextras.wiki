@@ -1,4 +1,4 @@
-.. image:: http://llvm.org/img/LLVM-Logo-Derivative-2.png
+.. image:: http://i.imgur.com/RYNbN3H.png
 
 With the Clang block, users simply provide the block a C++ source and click run.
 The source file contains any custom C++ block written by the user.
