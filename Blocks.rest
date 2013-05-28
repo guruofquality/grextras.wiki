@@ -176,10 +176,9 @@ Source for these blocks:
 ----
 
 -------------------------------------------------------------------------
-JIT SIMD blocks
+Awesome JIT blocks
 -------------------------------------------------------------------------
 
-The following blocks provide a simple means for users to interface with SIMD units on their PC.
 The JIT (just in time) compilation aspect means users can modify their sources continually
 without dealing in the intricacies compilation and execution. Simply click run in GRC!
 
@@ -221,6 +220,22 @@ that can represent SIMD operations.
 Source for this block:
 
 * https://github.com/guruofquality/grextras/block/master/lib/orc_block.cpp
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Clang block
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/eYEAcg4.png
+
+With the Clang block, users simply provide the block a C++ source and click run.
+The source file contains any custom C++ block written by the user.
+The Clang block compiles the code at runtime and calls the factory function.
+The user can write full run-of-the-mill C++ block this way,
+but without bothering with compilers, cmake, swig, or modtool.
+
+Source for this block:
+
+* https://github.com/guruofquality/grextras/block/master/lib/clang_block.cpp
 
 ----
 
