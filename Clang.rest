@@ -1,0 +1,50 @@
+.. image:: http://llvm.org/img/LLVM-Logo-Derivative-2.png
+
+With the Clang block, users simply provide the block a C++ source and click run.
+The source file contains any custom C++ block written by the user.
+The Clang block compiles the code at runtime and calls the factory function.
+The user can write full run-of-the-mill C++ block this way,
+but without bothering with compilers, cmake, swig, or modtool.
+
+.. contents:: Table of Contents
+
+---------------------------------------------
+Setup and install
+---------------------------------------------
+
+Users will need both the LLVM development environment,
+and the Clang compiler installed.
+Clang development files are not needed
+as Clang is executed at runtime and linked against.
+
+On Ubuntu, getting LLVM and Clang is as simple as:
+::
+
+    sudo apt-get install clang llvm-dev
+
+---------------------------------------------
+Using Clang block
+---------------------------------------------
+
+Using the Clang block is as simple as providing the block's C++ source code,
+and a few compiler options like flags and include paths.
+Since the block actually executes the Clang compiler,
+include paths are necessary for all library dependencies.
+
+See the Clang block header file for parameter documentation:
+
+* https://github.com/guruofquality/grextras/blob/master/include/grextras/clang_block.hpp
+
+The best example of using the clang block API is the unit test:
+
+* https://github.com/guruofquality/grextras/blob/master/tests/clang_test.py
+
+---------------------------------------------
+Implementation details
+---------------------------------------------
+
+* The Clang block takes parameters and generates command line options for Clang.
+* Clang is executed with the command line and the output is LLVM bitcode.
+* The Clang block uses the LLVM API to just-in-time compile the bitcode.
+* The block then executes the user's factory function from the JIT object.
+* A shared pointer to a JIT compiled block is returned to the caller!

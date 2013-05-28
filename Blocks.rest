@@ -195,7 +195,7 @@ This block makes use of GRAS's special buffer model so memory allocated from Ope
 can be directly written by upstream blocks and read by downstream blocks.
 
 Read more on the official page for this block:
-https://github.com/guruofquality/gras/wiki/Opencl
+https://github.com/guruofquality/grextras/wiki/Opencl
 
 Sources for this block:
 
@@ -232,6 +232,9 @@ The source file contains any custom C++ block written by the user.
 The Clang block compiles the code at runtime and calls the factory function.
 The user can write full run-of-the-mill C++ block this way,
 but without bothering with compilers, cmake, swig, or modtool.
+
+Read more on the official page for this block:
+https://github.com/guruofquality/grextras/wiki/Clang
 
 Source for this block:
 
