@@ -226,7 +226,7 @@ Source for this block:
 Clang block
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. image:: http://i.imgur.com/eYEAcg4.png
+.. image:: http://i.imgur.com/g4DmWEY.png
 
 With the Clang block, users simply provide the block a C++ source and click run.
 The source file contains any custom C++ block written by the user.
@@ -272,12 +272,27 @@ Delay block
 
 The delay block has a configurable runtime delay setting,
 which inserts or removes samples from a stream for a specific absolute sample offset.
-This block also uses the zero-copy API to passivly forward buffers.
+This block also uses the zero-copy API to passively forward buffers.
 
 Source for this block:
 
 * https://github.com/guruofquality/grextras/tree/master/misc/delay.cpp
 
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Time align
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/FgqdoTN.png
+
+The time align block takes in tagged receive streams and outputs synchronous time-aligned streams.
+The block works by using the rx_time tags on the input streams to determine absolute time for each sample.
+Input samples are then dropped on a given stream until output alignment is possible.
+The implementation is zero-copy, since the work function only needs to inspect input tags,
+and forward or drop input buffers.
+
+Source for this block:
+
+* https://github.com/guruofquality/grextras/tree/master/misc/time_align.cpp
 
 ----
 
