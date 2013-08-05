@@ -9,21 +9,17 @@ See the GRAS wiki for more: https://github.com/guruofquality/gras/wiki
 .. contents:: Table of Contents
 
 -------------------------------------------------------------------------
-Packet passing blocks
+Packet blocks
 -------------------------------------------------------------------------
 
-The following blocks make use of the message passing capabilities of GRAS to pass bounded message between blocks.
-These blocks use the gras::PacketMsg type to pass a reference counted buffer + metadata between blocks.
-
-Definition of the packet message type:
-https://github.com/guruofquality/gras/blob/master/include/gras/tags.hpp
-
-See the code guide for API reference:
-https://github.com/guruofquality/gras/wiki/Codeguide#wiki-messages
+The following blocks deal with packetization and recovery of datagrams
+that may pass through modulation, transmission, reception, and demodulation.
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Packet framer/deframer
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+These blocks use the gras::PacketMsg type to pass a reference counted buffer + metadata between blocks.
 
 .. image:: http://i.imgur.com/Kl8KkJm.png
 
@@ -40,6 +36,51 @@ Sources for these blocks:
 
 * https://github.com/guruofquality/grextras/tree/master/packet/packet_framer.py
 * https://github.com/guruofquality/grextras/tree/master/packet/packet_deframer.py
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Burst tagger
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/L6SfDge.png
+
+The burst tagger is meant to accompany the packet framer at the end of the transmit chain.
+Use case: Packet framer -> modulator -> burst tagger -> USRP sink.
+The burst tagger deals with the length tag from the packet framer,
+combined with the interpolation factors from the modulator,
+and produces the end of burst tags used by the USRP sink.
+
+Source for this block:
+
+* https://github.com/guruofquality/grextras/tree/master/packet/burst_tagger.cpp
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Scrambler/descramber
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/EDMS5C9.png
+
+The scramber and descrabler blocks are highly configurable blocks.
+The scrambler block takes a bit stream and applies multiplicative or additive scrambling as well as a configurable sync word.
+The descrabler handles the scrambled bitstream and deals with recovery of the sync work.
+See wikipedia for more: http://en.wikipedia.org/wiki/Scrambler
+
+Sources for these blocks:
+
+* https://github.com/guruofquality/grextras/blob/master/packet/scrambler.cpp
+* https://github.com/guruofquality/grextras/blob/master/packet/descrambler.cpp
+
+-------------------------------------------------------------------------
+Network blocks
+-------------------------------------------------------------------------
+
+The following blocks make use of the message passing capabilities of GRAS to pass bounded message between blocks.
+These blocks use the gras::PacketMsg type to pass a reference counted buffer + metadata between blocks.
+
+Definition of the packet message type:
+https://github.com/guruofquality/gras/blob/master/include/gras/tags.hpp
+
+See the code guide for API reference:
+https://github.com/guruofquality/gras/wiki/Codeguide#wiki-messages
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Socket and TUN/TAP block
@@ -69,26 +110,6 @@ Source for these blocks:
 * https://github.com/guruofquality/grextras/tree/master/network/socket_message.cpp
 * https://github.com/guruofquality/grextras/tree/master/network/tuntap.cpp
 
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Stream to/from datagram
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-.. image:: http://i.imgur.com/iIMac11.png
-
-The stream to datagram and datagram to stream blocks allow the user
-to go between a stream domain to a packet message domain.
-Though largely used for testing purposes,
-one can imagine slicing up a contiguous stream into discrete messages,
-and vice-versa; reassembling a contiguoys stream from discrete messages.
-
-Also noteworthy: these blocks are completely zero-copy, so they have very little overhead.
-This is because the stream domain and the packet message type use the same underlying buffer primitive,
-the blocks do very little more than copy a reference to a buffer between the domains.
-
-Source for these blocks:
-
-* https://github.com/guruofquality/grextras/tree/master/misc/datagram_to_stream.cpp
-* https://github.com/guruofquality/grextras/tree/master/misc/stream_to_datagram.cpp
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 De/Serialization IO blocks
@@ -177,7 +198,7 @@ Source for these blocks:
 ----
 
 -------------------------------------------------------------------------
-Awesome JIT blocks
+JIT blocks
 -------------------------------------------------------------------------
 
 The JIT (just in time) compilation aspect means users can modify their sources continually
@@ -240,7 +261,7 @@ https://github.com/guruofquality/grextras/wiki/Clang
 ----
 
 -------------------------------------------------------------------------
-Other zero-copy blocks
+Misc zero-copy blocks
 -------------------------------------------------------------------------
 
 This section contains misc zero copy blocks that didn't fit into another section.
@@ -293,6 +314,27 @@ and forward or drop input buffers.
 Source for this block:
 
 * https://github.com/guruofquality/grextras/tree/master/misc/time_align.cpp
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Stream to/from datagram
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: http://i.imgur.com/iIMac11.png
+
+The stream to datagram and datagram to stream blocks allow the user
+to go between a stream domain to a packet message domain.
+Though largely used for testing purposes,
+one can imagine slicing up a contiguous stream into discrete messages,
+and vice-versa; reassembling a contiguoys stream from discrete messages.
+
+Also noteworthy: these blocks are completely zero-copy, so they have very little overhead.
+This is because the stream domain and the packet message type use the same underlying buffer primitive,
+the blocks do very little more than copy a reference to a buffer between the domains.
+
+Source for these blocks:
+
+* https://github.com/guruofquality/grextras/tree/master/misc/datagram_to_stream.cpp
+* https://github.com/guruofquality/grextras/tree/master/misc/stream_to_datagram.cpp
 
 ----
 
