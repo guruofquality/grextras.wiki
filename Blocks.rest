@@ -255,8 +255,8 @@ The Clang block compiles the code at runtime and calls the factory function.
 The user can write full run-of-the-mill C++ block this way,
 but without bothering with compilers, cmake, swig, or modtool.
 
-Read more on the official page for this block:
-https://github.com/guruofquality/grextras/wiki/Clang
+To use this block, GRAS must be built with Clang and LLVM support:
+https://github.com/guruofquality/gras/wiki/Build
 
 ----
 
