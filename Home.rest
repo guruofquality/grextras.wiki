@@ -1,3 +1,13 @@
+If you found this sort of project useful, come and checkout the `Pothos project`_,
+where we continued to develop features such as message passing, python blocks,
+network distributed topologies, excellent APIs, minimal boilerplate and more...
+
+.. _`Pothos project`: https://github.com/pothosware/pothos/wiki
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos/images/pothos_logo.png
+
+----
+
 .. image:: http://i.imgur.com/EjkW6.png
 
 **Attention:** This is the old GrExtras project page.
